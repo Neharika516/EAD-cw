@@ -34,12 +34,12 @@ public class LoanStatus extends JFrame {
         JTable table = new JTable(model);
 
         try {
-            Connection con = DBConnection.getConnection();
-
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM loans WHERE user_id=?");
-            ps.setInt(1, userId);
-
-            ResultSet rs = ps.executeQuery();
+            // ===== SELECT USING DBConnection =====
+            ResultSet rs = DBConnection.select(
+                    "SELECT * FROM loans WHERE user_id=?",
+                    userId
+            );
+            // ===== END SELECT =====
 
             while (rs.next()) {
                 model.addRow(new Object[]{

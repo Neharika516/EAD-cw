@@ -58,8 +58,14 @@ public class LoanReview extends JFrame {
         reject.setBackground(new Color(244, 67, 54));
         reject.setForeground(Color.WHITE);
 
+        // ===== DELETE BUTTON (COLOR UPDATED TO DARK GRAY) =====
+        JButton delete = new JButton("Delete");
+        delete.setBackground(new Color(66, 66, 66)); // dark gray
+        delete.setForeground(Color.WHITE);
+
         bottom.add(approve);
         bottom.add(reject);
+        bottom.add(delete);
 
         add(bottom, BorderLayout.SOUTH);
 
@@ -67,10 +73,12 @@ public class LoanReview extends JFrame {
         if (!role.equalsIgnoreCase("admin")) {
             approve.setEnabled(false);
             reject.setEnabled(false);
+            delete.setEnabled(false);
         }
 
         approve.addActionListener(e -> updateStatus("Approved"));
         reject.addActionListener(e -> updateStatus("Rejected"));
+        delete.addActionListener(e -> deleteLoan());
 
         setVisible(true);
     }
@@ -116,18 +124,54 @@ public class LoanReview extends JFrame {
         try {
             int id = (int) model.getValueAt(row, 0);
 
-            Connection con = DBConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(
-                    "UPDATE loans SET status=? WHERE id=?"
+            // ===== UPDATE USING DBConnection =====
+            DBConnection.update(
+                    "UPDATE loans SET status=? WHERE id=?",
+                    status,
+                    id
             );
-
-            ps.setString(1, status);
-            ps.setInt(2, id);
-            ps.executeUpdate();
+            // ===== END UPDATE =====
 
             model.setValueAt(status, row, 8);
 
             JOptionPane.showMessageDialog(this, "Updated!");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void deleteLoan() {
+
+        int row = table.getSelectedRow();
+
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Select row!");
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete?",
+                "Confirm",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        try {
+            int id = (int) model.getValueAt(row, 0);
+
+            // ===== DELETE USING DBConnection =====
+            DBConnection.delete(
+                    "DELETE FROM loans WHERE id=?",
+                    id
+            );
+            // ===== END DELETE =====
+
+            model.removeRow(row);
+
+            JOptionPane.showMessageDialog(this, "Deleted successfully!");
 
         } catch (Exception e) {
             e.printStackTrace();

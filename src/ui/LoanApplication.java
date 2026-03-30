@@ -87,8 +87,6 @@ public class LoanApplication extends JFrame {
         // ===== ACTION =====
         submitBtn.addActionListener(e -> {
             try {
-                Connection con = DBConnection.getConnection();
-
                 // Remove commas before parsing numeric values
                 String rawAmount = amount.getText().replace(",", "").trim();
                 String rawIncome = income.getText().replace(",", "").trim();
@@ -98,22 +96,21 @@ public class LoanApplication extends JFrame {
                 int loanTenure = Integer.parseInt(tenure.getText().trim());
                 int creditScore = Integer.parseInt(credit.getText().trim());
 
-                // SQL matches standard loans table columns
-                String sql = "INSERT INTO loans (user_id, name, loan_type, amount, tenure, income, employment, credit_score, status) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-                PreparedStatement ps = con.prepareStatement(sql);
-                ps.setInt(1, userId);
-                ps.setString(2, nameField.getText());
-                ps.setString(3, loanType.getSelectedItem().toString());
-                ps.setDouble(4, loanAmount);
-                ps.setInt(5, loanTenure);
-                ps.setDouble(6, annualIncome);
-                ps.setString(7, employment.getSelectedItem().toString());
-                ps.setInt(8, creditScore);
-                ps.setString(9, "Pending");
-
-                ps.executeUpdate();
+                // ===== INSERT USING DBConnection =====
+                DBConnection.insert(
+                        "INSERT INTO loans (user_id, name, loan_type, amount, tenure, income, employment, credit_score, status) " +
+                                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        userId,
+                        nameField.getText(),
+                        loanType.getSelectedItem().toString(),
+                        loanAmount,
+                        loanTenure,
+                        annualIncome,
+                        employment.getSelectedItem().toString(),
+                        creditScore,
+                        "Pending"
+                );
+                // ===== END INSERT =====
 
                 JOptionPane.showMessageDialog(this, "✅ Application Submitted Successfully!");
 

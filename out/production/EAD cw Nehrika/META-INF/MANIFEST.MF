@@ -1,3 +1,9 @@
 Manifest-Version: 1.0
-Main-Class: ui.Login
+Main-Class: ui.HomePage
+Class-Path: rs2xml.jar stax2-api-4.2.2.jar commons-logging-1.2.jar jacks
+ on-core-2.17.0.jar jasperreports-7.0.3.jar woodstox-core-6.6.2.jar comm
+ ons-digester-2.1.jar commons-beanutils-1.9.4.jar jackson-databind-2.17.
+ 0.jar mysql-connector-j-9.5.0.jar commons-collections4-4.4.jar jasperre
+ ports-fonts-7.0.3.jar jackson-annotations-2.17.0.jar mysql-connector-ja
+ va-8.0.30.jar jackson-dataformat-xml-2.17.0.jar
 
