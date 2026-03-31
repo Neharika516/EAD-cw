@@ -1,6 +1,6 @@
 <component name="ArtifactManager">
-  <artifact type="jar" name="EAD cw Nehrika:jar2">
-    <output-path>$PROJECT_DIR$/out/artifacts/EAD_cw_Nehrika_jar2</output-path>
+  <artifact type="jar" name="EAD cw Nehrika:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/EAD_cw_Nehrika_jar</output-path>
     <root id="archive" name="EAD cw Nehrika.jar">
       <element id="module-output" name="EAD cw Nehrika" />
       <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/rs2xml.jar" path-in-jar="/" />
