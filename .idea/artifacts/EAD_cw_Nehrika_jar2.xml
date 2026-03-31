@@ -1,0 +1,23 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="EAD cw Nehrika:jar2">
+    <output-path>$PROJECT_DIR$/out/artifacts/EAD_cw_Nehrika_jar2</output-path>
+    <root id="archive" name="EAD cw Nehrika.jar">
+      <element id="module-output" name="EAD cw Nehrika" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/rs2xml.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/stax2-api-4.2.2.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/commons-logging-1.2.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jackson-core-2.17.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jasperreports-7.0.3.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/woodstox-core-6.6.2.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/commons-digester-2.1.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/commons-beanutils-1.9.4.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jackson-databind-2.17.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/mysql-connector-j-9.5.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/commons-collections4-4.4.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jasperreports-fonts-7.0.3.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jackson-annotations-2.17.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/mysql-connector-java-8.0.30.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$USER_HOME$/Desktop/Libraries netbeans/jackson-dataformat-xml-2.17.0.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
